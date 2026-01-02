@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IPNOTEC | DOZON.XYZ Game Arena</title>
+    <title>IPNOTEC | DOZON.XYZ Secure Game Arena</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
@@ -21,22 +21,8 @@
             --lightgrey: #C0C0C0;
             --glass: rgba(255, 255, 255, 0.08);
             --glow-color: rgba(255, 255, 255, 0.3);
-            
-            /* Rose Gold Theme */
-            --rose-gold: #8A2BE2;
-            --rose-gold-light: #B873FF;
-            --rose-gold-dark: #6B00B3;
-            --dark-green: #011A10;
-            --darker-green: #001009;
-            --darkest-green: #000705;
-            --grid-color: rgba(138, 43, 226, 0.1);
-            --pc-bezel: #111111;
-            --active-color: #8A2BE2;
-            
-            /* IPNOTEC Frame */
             --bg-color: #000000;
             --device-body: rgba(10, 10, 15, 0.95);
-            --screen-bg: #000000;
             --electric-violet: #8F00FF;
             --stellar-white: #FFFFFF;
             --danger-red: #FF1A1A;
@@ -58,6 +44,8 @@
         * { 
             box-sizing: border-box; 
             font-family: 'IBM Plex Mono', monospace; 
+            margin: 0;
+            padding: 0;
         }
 
         body {
@@ -114,7 +102,7 @@
         /* --- POD HEADER --- */
         .pod-header {
             height: 100px;
-            background: linear-gradient(180deg, rgba(1, 26, 16, 0.95) 0%, rgba(0, 16, 9, 0.95) 100%);
+            background: linear-gradient(180deg, rgba(0, 10, 5, 0.95) 0%, rgba(0, 5, 2, 0.95) 100%);
             position: relative;
             padding: 15px 20px;
             border-bottom: 1px solid rgba(0, 255, 0, 0.3);
@@ -134,7 +122,7 @@
         .pod-icon {
             width: 50px;
             height: 50px;
-            background: rgba(1, 26, 16, 0.9);
+            background: rgba(0, 10, 5, 0.9);
             border: 1px solid var(--dozon-green);
             border-radius: 8px;
             display: flex;
@@ -202,76 +190,27 @@
             text-shadow: 0 0 5px var(--accent);
         }
 
-        /* --- LIVE STATS --- */
-        .live-stats {
+        /* --- SESSION STATUS --- */
+        .session-status {
             display: flex;
             flex-direction: column;
             align-items: flex-end;
             gap: 6px;
-            position: absolute;
-            top: 15px;
-            right: 20px;
         }
 
-        .stat-box {
-            text-align: right;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .stat-label {
+        .status-label {
             font-size: 8px;
             color: #888;
             text-transform: uppercase;
             letter-spacing: 1px;
-            min-width: 45px;
-            text-align: right;
         }
 
-        .stat-value {
+        .status-value {
             font-size: 12px;
             font-weight: 700;
             color: var(--dozon-green);
             font-family: 'Orbitron', sans-serif;
-            min-width: 45px;
-            text-align: right;
             text-shadow: 0 0 8px var(--dozon-green);
-        }
-
-        /* --- MODE NAVIGATION --- */
-        .mode-nav {
-            display: flex;
-            background: rgba(1, 26, 16, 0.95);
-            border-bottom: 1px solid rgba(0, 255, 0, 0.2);
-            backdrop-filter: blur(5px);
-        }
-
-        .mode-tab {
-            flex: 1;
-            padding: 12px 5px;
-            text-align: center;
-            font-size: 9px;
-            color: #666;
-            cursor: pointer;
-            transition: all 0.3s;
-            border-bottom: 2px solid transparent;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .mode-tab.active {
-            color: var(--dozon-green);
-            border-color: var(--dozon-green);
-            background: rgba(0, 255, 0, 0.1);
-            font-weight: 700;
-            text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
-        }
-
-        .mode-tab i {
-            display: block;
-            font-size: 12px;
-            margin-bottom: 5px;
         }
 
         /* --- CONTENT AREA --- */
@@ -307,465 +246,411 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* --- DOZON GAME STYLES --- */
-        
-        /* Cyber Grid Background */
-        .cyber-grid {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                linear-gradient(var(--grid-color) 1px, transparent 1px),
-                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
-            background-size: 50px 50px;
-            opacity: 0.5;
-            z-index: 0;
-            pointer-events: none;
-        }
-        
-        .glow-line {
-            position: absolute;
-            top: 0;
-            left: 10%;
-            width: 80%;
-            height: 1px;
-            background: linear-gradient(90deg, 
-                transparent, 
-                var(--xyz-violet), 
-                transparent);
-            filter: drop-shadow(0 0 5px var(--xyz-violet));
-            animation: scan 8s infinite linear;
-            z-index: 0;
-            pointer-events: none;
-        }
-        
-        @keyframes scan {
-            0% { top: 0%; opacity: 0; }
-            50% { opacity: 1; }
-            100% { top: 100%; opacity: 0; }
-        }
-        
-        /* Frame styling */
-        .frame {
-            width: 100%;
-            background: var(--darkgrey);
-            padding: 15px;
-            border-radius: 12px;
-            box-shadow: 0 15px 60px rgba(0,0,0,0.7);
+        /* --- PANEL STYLING --- */
+        .panel {
+            background: rgba(20, 20, 30, 0.8);
+            border-radius: 15px;
+            padding: 20px;
             border: 1px solid var(--secondary);
-            backdrop-filter: blur(10px) saturate(120%);
-            overflow: visible;
-            max-height: 100%;
-            overflow-y: auto;
-            position: relative;
-            z-index: 1;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
         }
 
-        header.topbar{
-            display:flex;
-            align-items:center;
-            justify-content:space-between;
-            margin-bottom:12px;
-        }
-        .brand{
-            font-weight:700;
-            letter-spacing:1px;
-            display:flex;
-            gap:14px;
-            align-items:center; 
+        .panel-title {
             font-family: var(--font-futuristic);
-        }
-        .brand .logo{
-            font-family: var(--font-futuristic);
-            padding: 8px 12px;
-            border-radius:10px;
-            background: var(--glass);
-            border: 1px solid var(--secondary);
             font-size: 18px;
             color: var(--dozon-green);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(0, 255, 0, 0.2);
+            padding-bottom: 10px;
         }
 
-        /* Hero section */
-        .hero {
-          display:flex;
-          flex-direction: column;
-          gap:15px;
-          margin-bottom:15px;
-        }
-        .become {
-            font-family: var(--font-futuristic);
-            font-size: 28px;
-            font-weight: 900;
-            letter-spacing: 2px;
-            color: var(--white);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            line-height: 0.95;
-        }
-        .become .nothing {
-            opacity: 0.95;
-            color: var(--dozon-green);
-            text-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
-        }
-        .become .blink-i{
-            font-size: 32px;
-            font-weight: 900;
-            cursor: pointer;
-            display: inline-block;
-            padding: 8px 12px;
-            border-radius: 8px;
-            background: var(--glass);
-            border: 1px dashed var(--secondary);
-            box-shadow: 0 0 36px 3px rgba(0, 255, 0, 0.1) inset;
-            transition: transform .18s;
-            color: var(--xyz-violet);
-        }
-        .blink-i .bar{display:inline-block;animation:blink 1s steps(1) infinite}
-        .blink-i:hover{transform:scale(1.05)}
-        @keyframes blink{0%{opacity:1}50%{opacity:0.08}100%{opacity:1}}
-
-        .mutedline{
-            font-size: 11px;
+        .rule-item {
+            font-size: 12px;
             color: var(--lightgrey);
-            margin-top: 6px;
-            font-family: var(--font-main);
-        }
-
-        .fkey{
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 10px;
-            border-radius: 8px;
-            background: var(--mediumgrey);
-            border: 1px solid var(--secondary);
-            box-shadow: 0 6px 24px rgba(0,0,0,0.6);
-        }
-        .fkey .kbd{
-            font-family: var(--font-main);
-            padding: 6px 10px;
-            border-radius: 6px;
-            background: var(--glass);
-            border: 1px solid var(--secondary);
-            font-size: 11px;
-        }
-
-        /* Panel styling */
-        .panel{
-            background: var(--darkgrey);
-            border-radius: 10px;
-            padding: 12px;
-            border: 1px solid var(--secondary);
-            box-shadow: 0 0 15px var(--glow-color);
             margin-bottom: 12px;
+            padding-left: 15px;
+            position: relative;
+            line-height: 1.5;
         }
-        .panel-title{
-            font-size: 16px;
-            font-weight: 800;
-            margin-bottom: 8px;
-            font-family: var(--font-futuristic);
-            color: var(--dozon-green);
-        }
-        label{display:block;margin-bottom:5px;color:var(--lightgrey);font-size:11px; font-family: var(--font-main);}
 
-        /* Form elements */
+        .rule-item:before {
+            content: "•";
+            color: var(--xyz-violet);
+            position: absolute;
+            left: 0;
+        }
+
+        /* --- FORM ELEMENTS --- */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 10px;
+            color: var(--lightgrey);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
         input, select, textarea {
             width: 100%;
-            padding: 8px;
-            border-radius: 6px;
+            padding: 14px;
+            background: rgba(30, 30, 40, 0.8);
             border: 1px solid var(--secondary);
-            background: var(--mediumgrey);
+            border-radius: 8px;
             color: var(--white);
-            font-size: 11px;
+            font-size: 14px;
             outline: none;
-            font-family: var(--font-main);
-            margin-bottom: 8px;
-        }
-        input:focus, select:focus, textarea:focus {
-            box-shadow: 0 0 8px rgba(0, 255, 0, 0.2);
-            border-color: var(--dozon-green);
+            transition: var(--transition);
         }
 
-        .btn{
-            padding: 8px 12px;
-            border-radius: 6px;
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--dozon-green);
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+        }
+
+        /* --- STATUS MESSAGES --- */
+        .status-msg {
+            font-size: 10px;
+            margin-top: 8px;
+            height: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .available {
+            color: var(--dozon-green);
+        }
+
+        .taken {
+            color: var(--danger-red);
+        }
+
+        .checking {
+            color: var(--electric-blue);
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            padding: 14px 20px;
+            border-radius: 8px;
             border: none;
             cursor: pointer;
             font-weight: 700;
-            font-size: 11px;
-            font-family: var(--font-main);
+            font-family: var(--font-futuristic);
+            font-size: 12px;
             text-transform: uppercase;
             transition: var(--transition);
-            margin: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            letter-spacing: 1px;
         }
-        .btn.primary{
-            background: linear-gradient(90deg, var(--xyz-violet), var(--dozon-green));
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--dozon-green), #00CC00);
             color: var(--black);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
         }
-        .btn.primary:hover {
+
+        .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 0 20px var(--dozon-green);
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
         }
-        .btn.ghost{
+
+        .btn-violet {
+            background: linear-gradient(135deg, var(--xyz-violet), #7A00E0);
+            color: var(--white);
+            box-shadow: 0 0 20px rgba(143, 0, 255, 0.3);
+        }
+
+        .btn-violet:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(143, 0, 255, 0.5);
+        }
+
+        .btn-ghost {
             background: transparent;
             border: 1px solid var(--secondary);
             color: var(--white);
         }
-        .btn.ghost:hover {
-            background: var(--glass);
-            border-color: var(--white);
-        }
 
-        .controls{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-start;margin-top:8px}
-
-        /* Player list */
-        .player-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
-        
-        .player-card{
-            padding: 8px;
-            border-radius: 6px;
-            background: var(--mediumgrey);
-            border: 1px solid var(--secondary);
-            font-size: 10px;
-        }
-        .player-name{font-weight:800;font-size:12px;margin-bottom:4px; font-family: var(--font-main);}
-        .player-points{font-weight:900;color:var(--dozon-green);font-size:12px}
-
-        /* Scene container */
-        .scene-container{
-            margin-top: 8px;
-            background: var(--darker-green);
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid var(--secondary);
-        }
-        .scene-title{font-size:14px;font-weight:800;margin-bottom:6px; font-family: var(--font-main); color: var(--xyz-violet);}
-        .scene-content{
-            min-height: 70px;
-            padding: 8px;
-            border-radius: 6px;
-            background: rgba(0,0,0,0.25);
-            font-size: 11px;
-            border: 1px solid var(--secondary);
-        }
-        .action-text{padding:6px;border-radius:6px;margin-bottom:6px;font-size:11px}
-        .blue-text{background:rgba(0, 255, 255, 0.1);color:var(--dozon-green);border-left:4px solid var(--dozon-green)}
-        .pink-text{background:rgba(255, 77, 166, 0.1);color:var(--rose-gold-light);border-left:4px solid var(--rose-gold-light)}
-
-        .timer{
-            font-size: 24px;
-            font-weight: 900;
-            text-align: center;
-            margin: 10px 0;
-            color: var(--xyz-violet);
-            font-family: var(--font-main);
-        }
-
-        .points-table{width:100%;border-collapse:collapse;margin-top:8px;background:transparent; font-size: 10px;}
-        .points-table th{padding:6px;text-align:left;color:var(--lightgrey);font-size:10px; font-family: var(--font-main);}
-        .points-table td{padding:6px;border-top:1px solid var(--secondary);font-size:10px}
-
-        /* Game grid */
-        .game-shell{display:block;margin-top:15px;gap:12px}
-        .game-grid{display:grid;grid-template-columns:1fr;gap:12px}
-
-        /* Account section */
-        .account-section {
-            display: block;
-            margin-top: 12px;
-        }
-        
-        .rules-section {
-            display: block;
-            margin-top: 12px;
-        }
-        
-        .profile-section {
-            display: block;
-            margin-top: 12px;
-        }
-        
-        .my-dozon-section {
-            display: block;
-            margin-top: 12px;
-        }
-        
-        .group-dashboard-section {
-            display: block;
-            margin-top: 12px;
-        }
-        
-        .create-group-section {
-            display: block;
-            margin-top: 12px;
-        }
-        
-        .payment-section {
-            display: block;
-            margin-top: 12px;
-        }
-        
-        .payment-info {
-            background: var(--darker-green);
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid var(--secondary);
-            margin-bottom: 10px;
-        }
-        
-        .payment-amount {
-            font-size: 18px;
-            font-weight: 900;
-            color: var(--dozon-green);
-            text-align: center;
-            margin: 6px 0;
-        }
-        
-        .payment-features {
-            margin: 10px 0;
-        }
-        
-        .payment-features li {
-            margin-bottom: 5px;
-            padding-left: 14px;
-            position: relative;
-            font-size: 10px;
-        }
-        
-        .payment-features li:before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: var(--dozon-green);
-        }
-        
-        /* Progress Steps */
-        .progress-steps {
-            display: flex;
-            justify-content: space-between;
-            margin: 15px 0;
-            position: relative;
-        }
-        
-        .progress-steps:before {
-            content: '';
-            position: absolute;
-            top: 12px;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: var(--secondary);
-            z-index: 1;
-        }
-        
-        .step {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            position: relative;
-            z-index: 2;
-        }
-        
-        .step-number {
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            background: var(--mediumgrey);
-            border: 2px solid var(--secondary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 4px;
-            font-weight: bold;
-            font-size: 10px;
-        }
-        
-        .step.active .step-number {
-            background: var(--dozon-green);
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.05);
             border-color: var(--dozon-green);
-            color: var(--black);
-        }
-        
-        .step-label {
-            font-size: 9px;
-            text-align: center;
         }
 
-        /* Security indicators */
-        .security-badge {
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-wide {
+            width: 100%;
+        }
+
+        /* --- PRICE TAG --- */
+        .price-tag {
+            font-family: var(--font-futuristic);
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--dozon-green);
+            text-align: center;
+            margin: 25px 0;
+            text-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+        }
+
+        .price-subtext {
+            font-size: 11px;
+            color: var(--lightgrey);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* --- OPTION CARDS --- */
+        .option-card {
+            background: rgba(25, 25, 35, 0.8);
+            border: 1px solid var(--secondary);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .option-card:hover {
+            border-color: var(--dozon-green);
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .option-card.selected {
+            border-color: var(--dozon-green);
+            background: rgba(0, 30, 0, 0.2);
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.2);
+        }
+
+        .option-title {
+            font-family: var(--font-futuristic);
+            color: var(--dozon-green);
+            font-size: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option-desc {
+            font-size: 11px;
+            color: var(--lightgrey);
+            line-height: 1.5;
+        }
+
+        /* --- CITY SELECTION --- */
+        .cities-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .city-card {
+            background: rgba(25, 25, 35, 0.8);
+            border: 1px solid var(--secondary);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .city-card:hover {
+            border-color: var(--xyz-violet);
+            transform: translateY(-2px);
+        }
+
+        .city-card.selected {
+            border-color: var(--dozon-green);
+            background: rgba(0, 30, 0, 0.2);
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+        }
+
+        .city-code {
+            font-family: var(--font-futuristic);
+            color: var(--dozon-green);
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .city-name {
+            font-size: 12px;
+            color: var(--white);
+        }
+
+        .city-country {
+            font-size: 9px;
+            color: var(--lightgrey);
+            margin-top: 5px;
+        }
+
+        /* --- ROOM LIST --- */
+        .room-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin: 20px 0;
+        }
+
+        .room-item {
+            background: rgba(30, 30, 40, 0.8);
+            border: 1px solid var(--secondary);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: var(--transition);
+        }
+
+        .room-item:hover {
+            border-color: var(--xyz-violet);
+        }
+
+        .room-item.selected {
+            border-color: var(--dozon-green);
+            background: rgba(0, 30, 0, 0.2);
+        }
+
+        .room-info {
+            flex: 1;
+        }
+
+        .room-name {
+            font-family: var(--font-futuristic);
+            color: var(--dozon-green);
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .room-details {
+            font-size: 10px;
+            color: var(--lightgrey);
+        }
+
+        .room-players {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
-            padding: 4px 8px;
-            border-radius: 4px;
+            gap: 5px;
             background: rgba(0, 255, 0, 0.1);
-            border: 1px solid var(--dozon-green);
-            font-size: 9px;
-            margin-left: 8px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-left: 10px;
         }
-        
-        .security-badge i {
+
+        /* --- PLAYER INPUT --- */
+        .player-inputs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .player-input {
+            position: relative;
+        }
+
+        .player-number {
+            position: absolute;
+            top: 8px;
+            left: 10px;
+            font-size: 10px;
+            color: var(--xyz-violet);
+            font-weight: 700;
+        }
+
+        .player-input input {
+            padding-left: 30px;
+        }
+
+        /* --- MODAL --- */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--darkgrey);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 400px;
+            width: 100%;
+            border: 2px solid var(--dozon-green);
+            box-shadow: 0 0 50px rgba(0, 255, 0, 0.3);
+        }
+
+        .modal-title {
+            font-family: var(--font-futuristic);
             color: var(--dozon-green);
-        }
-        
-        /* Status indicators */
-        .status-indicator {
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            margin-right: 6px;
-        }
-        
-        .status-online {
-            background-color: var(--dozon-green);
-            box-shadow: 0 0 8px var(--dozon-green);
-        }
-        
-        .status-offline {
-            background-color: var(--lightgrey);
+            font-size: 20px;
+            margin-bottom: 15px;
+            text-align: center;
         }
 
-        /* Helpful small text */
-        .small-muted{font-size:9px;color:var(--lightgrey);margin-top:5px}
+        .modal-message {
+            font-size: 13px;
+            color: var(--lightgrey);
+            margin-bottom: 25px;
+            text-align: center;
+            line-height: 1.5;
+        }
 
-        /* --- STATUS BAR (FIXED FOOTER) --- */
+        /* --- STATUS BAR --- */
         .status-bar {
-            height: 35px;
-            min-height: 35px;
-            background: rgba(1, 26, 16, 0.95);
+            height: 40px;
+            background: rgba(0, 10, 5, 0.95);
             border-top: 1px solid rgba(0, 255, 0, 0.3);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 15px;
-            font-size: 9px;
-            color: #FFFFFF;
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            backdrop-filter: blur(10px);
+            padding: 0 20px;
+            font-size: 10px;
+            color: var(--lightgrey);
+            position: relative;
             z-index: 100;
+            backdrop-filter: blur(10px);
         }
 
         .system-status {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
         }
 
         .status-dot {
             width: 10px;
             height: 10px;
             background: var(--dozon-green);
+            border-radius: 50%;
             box-shadow: 0 0 10px var(--dozon-green);
             animation: blink 2s infinite;
-            border-radius: 2px !important;
         }
 
         @keyframes blink {
@@ -773,64 +658,62 @@
             50% { opacity: 0.3; }
         }
 
-        #liveTime {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 10px;
-            letter-spacing: 1px;
+        /* --- PROGRESS INDICATOR --- */
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin: 25px 0;
+            position: relative;
         }
 
-        /* --- TRON GRID EFFECT --- */
-        .tron-grid {
+        .progress-steps:before {
+            content: '';
             position: absolute;
-            top: 0;
+            top: 15px;
             left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                linear-gradient(rgba(0, 255, 0, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 255, 0, 0.05) 1px, transparent 1px);
-            background-size: 20px 20px;
-            pointer-events: none;
-            z-index: 0;
-            opacity: 0.3;
+            right: 0;
+            height: 2px;
+            background: var(--secondary);
+            z-index: 1;
         }
 
-        /* Modal styles */
-        .modal { 
-            display:none; 
-            position:fixed; 
-            inset:0; 
-            z-index:9999; 
-            align-items:center; 
-            justify-content:center; 
-            background:rgba(0,0,0,0.7); 
-            padding:15px; 
-            backdrop-filter: blur(5px);
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
         }
-        .modal .box{
-            background: var(--darkgrey);
-            padding: 12px;
-            border-radius: 10px;
-            width: 100%;
-            max-width: 400px;
-            border: 1px solid var(--dozon-green);
-            box-shadow: 0 0 25px var(--dozon-green);
-        }
-        .modal h3{font-size:16px;margin-bottom:8px; font-family: var(--font-futuristic); color: var(--dozon-green);}
-        .choice-row{
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--mediumgrey);
+            border: 2px solid var(--secondary);
             display: flex;
             align-items: center;
-            gap: 8px;
-            justify-content: space-between;
-            padding: 6px;
-            border-radius: 6px;
-            background: var(--mediumgrey);
-            margin-bottom: 6px;
-            font-size: 11px;
+            justify-content: center;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: 12px;
+            transition: var(--transition);
         }
-        .choice-row label{font-weight:700; font-family: var(--font-main);}
 
-        /* Mobile responsive */
+        .step.active .step-number {
+            background: var(--dozon-green);
+            border-color: var(--dozon-green);
+            color: var(--black);
+            box-shadow: 0 0 15px var(--dozon-green);
+        }
+
+        .step-label {
+            font-size: 9px;
+            text-align: center;
+            color: var(--lightgrey);
+        }
+
+        /* --- RESPONSIVE --- */
         @media (max-width: 600px) {
             .ecosystem-device {
                 width: 100%;
@@ -845,39 +728,43 @@
                 padding: 10px 15px;
             }
             
-            .pod-title {
-                font-size: 14px;
-            }
-            
-            .mode-nav {
-                flex-wrap: wrap;
-            }
-            
-            .mode-tab {
-                min-width: 80px;
-                padding: 8px 3px;
-                font-size: 8px;
-            }
-            
-            .mode-tab i {
-                font-size: 10px;
-            }
-            
-            .content-panel {
+            .panel {
                 padding: 15px;
             }
             
-            .become {
-                font-size: 22px;
-            }
-            
-            .become .blink-i {
-                font-size: 26px;
-            }
-            
-            .player-list {
+            .cities-grid {
                 grid-template-columns: 1fr;
             }
+            
+            .player-inputs {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* --- SCROLLBAR --- */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--xyz-violet);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--dozon-green);
         }
     </style>
 </head>
@@ -887,14 +774,6 @@
 
     <!-- Main Device -->
     <div class="ecosystem-device">
-        <!-- Tron Grid Effect -->
-        <div class="tron-grid"></div>
-        
-        <!-- DOZON Cyber Grid -->
-        <div class="cyber-grid"></div>
-        <div class="glow-line"></div>
-        <div class="glow-line" style="left: 20%; width: 60%; animation-delay: -2s"></div>
-        
         <!-- Pod Header -->
         <div class="pod-header">
             <div class="pod-model-display">
@@ -912,404 +791,211 @@
                 </div>
             </div>
             
-            <!-- Live Stats -->
-            <div class="live-stats">
-                <div class="stat-box">
-                    <div class="stat-label">Players</div>
-                    <div class="stat-value" id="livePlayers">0</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-label">Scenes</div>
-                    <div class="stat-value" id="liveScenes">0</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-label">₹ Paid</div>
-                    <div class="stat-value" id="livePaid">0</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Navigation Tabs -->
-        <div class="mode-nav">
-            <div class="mode-tab active" onclick="switchPanel('welcome')">
-                <i class="fas fa-home"></i>
-                Welcome
-            </div>
-            <div class="mode-tab" onclick="switchPanel('account')">
-                <i class="fas fa-user"></i>
-                Account
-            </div>
-            <div class="mode-tab" onclick="switchPanel('profile')">
-                <i class="fas fa-id-card"></i>
-                Profile
-            </div>
-            <div class="mode-tab" onclick="switchPanel('game')">
-                <i class="fas fa-gamepad"></i>
-                Game
-            </div>
-            <div class="mode-tab" onclick="switchPanel('payment')">
-                <i class="fas fa-credit-card"></i>
-                Payment
+            <!-- Session Status -->
+            <div class="session-status">
+                <div class="status-label">Session Status</div>
+                <div class="status-value" id="sessionStatus">SECURE_IDLE</div>
             </div>
         </div>
 
         <!-- Content Area -->
         <div class="content-area">
-            <!-- Welcome Panel -->
-            <div class="content-panel active" id="welcomePanel">
-                <div class="frame">
-                    <header class="topbar">
-                        <div class="brand">
-                            <div class="logo">DO</div>
-                            <div style="color:var(--lightgrey);font-size:11px">DOZON.XYZ</div>
-                            <div class="security-badge">
-                                <i class="fas fa-shield-alt"></i>
-                                <span>SECURE</span>
-                            </div>
-                        </div>
-                        <div class="fkey" title="Reset">
-                            <div class="kbd">F11</div>
-                            <div style="font-size:11px;color:var(--lightgrey)">RESET</div>
-                            <button class="btn ghost" id="globalReset" style="margin-left:8px">RESET</button>
-                        </div>
-                    </header>
-
-                    <div class="hero">
-                        <div>
-                            <div class="become">
-                                <div class="nothing">XPERIENCE</div>
-                                <div class="nothing">REAL</div>
-                                <div class="blink-i" id="blinkI" onclick="switchPanel('account')"><span class="bar">.XYZ</span></div>
-                            </div>
-                            <div class="mutedline">
-                                <span class="status-indicator status-online"></span>
-                                SAFE • SECURE • SELECTIVE
-                            </div>
-                            <div class="mutedline" style="margin-top: 10px;">
-                                <strong>SAFE:</strong> No personal data collection<br>
-                                <strong>SECURE:</strong> Encrypted session • No data stored • Browser-based security<br>
-                                <strong>SELECTIVE:</strong> You choose your tribe without external influence
-                            </div>
-                        </div>
-
-                        <div style="margin-top: 15px;">
-                            <div class="panel">
-                                <div style="font-weight:800;font-size:13px;color:var(--lightgrey)">Quick Start</div>
-                                <div style="margin-top:8px">
-                                    <div class="small-muted">1. Click the blinking <strong>.XYZ</strong> → reveals game.</div>
-                                    <div class="small-muted">2. Add players, generate scene.</div>
-                                    <div class="small-muted">3. After scene generation assign <strong>Act</strong> or <strong>Watch</strong> for each participant, then PLAY.</div>
-                                </div>
-                                <div style="margin-top:12px" class="actions">
-                                    <button class="btn primary" onclick="switchPanel('account')">Click to Begin</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Progress Steps -->
-                    <div class="progress-steps" id="progressSteps">
-                        <div class="step active" id="step1">
+            <!-- Rules Panel -->
+            <div class="content-panel active" id="rulesPanel">
+                <div class="panel">
+                    <div class="panel-title">Arena Rules & Agreement</div>
+                    
+                    <div class="rule-item">No personal data (Email/Phone) is required or stored</div>
+                    <div class="rule-item">All activities are encrypted locally within your browser</div>
+                    <div class="rule-item">Offline Mode requires one-time activation of ₹969</div>
+                    <div class="rule-item">Each Online Room creation costs ₹969 (12 players max)</div>
+                    <div class="rule-item">Users can create unlimited rooms city-wise</div>
+                    <div class="rule-item">Room payment is required for each participant</div>
+                    <div class="rule-item">All sessions are end-to-end encrypted</div>
+                    <div class="rule-item">No data persistence on servers after session ends</div>
+                    
+                    <div class="progress-steps">
+                        <div class="step active">
                             <div class="step-number">1</div>
-                            <div class="step-label">Login</div>
-                        </div>
-                        <div class="step" id="step2">
-                            <div class="step-number">2</div>
                             <div class="step-label">Rules</div>
                         </div>
-                        <div class="step" id="step3">
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-label">Identity</div>
+                        </div>
+                        <div class="step">
                             <div class="step-number">3</div>
-                            <div class="step-label">Profile</div>
+                            <div class="step-label">Access</div>
                         </div>
-                        <div class="step" id="step4">
+                        <div class="step">
                             <div class="step-number">4</div>
-                            <div class="step-label">My DOZON</div>
-                        </div>
-                        <div class="step" id="step5">
-                            <div class="step-number">5</div>
-                            <div class="step-label">Payment</div>
-                        </div>
-                        <div class="step" id="step6">
-                            <div class="step-number">6</div>
                             <div class="step-label">Game</div>
                         </div>
                     </div>
+                    
+                    <button class="btn btn-primary btn-wide" onclick="acceptRules()">
+                        <i class="fas fa-shield-check"></i> I ACCEPT & CONTINUE
+                    </button>
                 </div>
             </div>
 
-            <!-- Account Panel -->
-            <div class="content-panel" id="accountPanel">
-                <div class="frame">
-                    <div class="account-section">
-                        <div class="panel">
-                            <div class="panel-title">Account Setup</div>
-                            
-                            <div id="loginForm">
-                                <label for="loginUsername">Username</label>
-                                <input type="text" id="loginUsername" placeholder="Enter your username">
-                                
-                                <label for="loginPassword">Password</label>
-                                <input type="password" id="loginPassword" placeholder="Enter your password">
-                                
-                                <div class="controls">
-                                    <button class="btn primary" id="loginBtn">Login</button>
-                                    <button class="btn ghost" id="showRegisterBtn">Create Account</button>
-                                </div>
-                            </div>
-                            
-                            <div id="registerForm" style="display:none">
-                                <label for="registerUsername">Username</label>
-                                <input type="text" id="registerUsername" placeholder="Choose a username">
-                                
-                                <label for="registerPassword">Password</label>
-                                <input type="password" id="registerPassword" placeholder="Create a secure password">
-                                
-                                <label for="registerConfirmPassword">Confirm Password</label>
-                                <input type="password" id="registerConfirmPassword" placeholder="Confirm your password">
-                                
-                                <div class="controls">
-                                    <button class="btn primary" id="registerBtn">Create Account</button>
-                                    <button class="btn ghost" id="showLoginBtn">Back to Login</button>
-                                </div>
-                            </div>
-                            
-                            <div class="small-muted">
-                                <i class="fas fa-lock"></i> All activities happen on a remote server. Nothing is stored on your local device.
-                            </div>
-                        </div>
+            <!-- Authentication Panel -->
+            <div class="content-panel" id="authPanel">
+                <div class="panel">
+                    <div class="panel-title">Create Secure Identity</div>
+                    
+                    <div class="form-group">
+                        <label for="usernameInput"><i class="fas fa-user-secret"></i> Username (UN)</label>
+                        <input type="text" id="usernameInput" placeholder="Enter unique identity..." oninput="checkUsernameAvailability()">
+                        <div id="usernameStatus" class="status-msg checking"></div>
                     </div>
-
-                    <!-- Rules Section -->
-                    <div class="rules-section" style="margin-top: 15px;">
-                        <div class="panel">
-                            <div class="panel-title">Rules & Guidelines</div>
-                            
-                            <div style="max-height: 200px; overflow-y: auto; padding: 8px;">
-                                <h4 style="color: var(--dozon-green); margin-bottom: 10px;">Please read carefully:</h4>
-                                
-                                <div style="margin-bottom: 12px;">
-                                    <h5 style="color: var(--xyz-violet); margin-bottom: 5px;">1. Data Security</h5>
-                                    <p style="font-size: 11px;">All activities happen on a secure remote server. No personal data is stored on your local device.</p>
-                                </div>
-                                
-                                <div style="margin-bottom: 12px;">
-                                    <h5 style="color: var(--xyz-violet); margin-bottom: 5px;">2. Session Privacy</h5>
-                                    <p style="font-size: 11px;">Your session is encrypted end-to-end. We don't collect or store personal information.</p>
-                                </div>
-                                
-                                <div style="margin-bottom: 12px;">
-                                    <h5 style="color: var(--xyz-violet); margin-bottom: 5px;">3. Community Guidelines</h5>
-                                    <p style="font-size: 11px;">Respect all participants. Harassment or inappropriate behavior will result in immediate removal.</p>
-                                </div>
-                            </div>
-                            
-                            <div class="controls">
-                                <button class="btn primary" id="acceptRules">I Accept & Continue</button>
-                                <button class="btn ghost" onclick="switchPanel('welcome')">Back</button>
-                            </div>
-                        </div>
+                    
+                    <div class="form-group">
+                        <label for="passwordInput"><i class="fas fa-key"></i> Password (PSWD)</label>
+                        <input type="password" id="passwordInput" placeholder="••••••••••••">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPasswordInput"><i class="fas fa-key"></i> Confirm Password</label>
+                        <input type="password" id="confirmPasswordInput" placeholder="••••••••••••">
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button class="btn btn-ghost" onclick="goToPanel('rulesPanel')">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button class="btn btn-primary" id="registerBtn" onclick="registerUser()" disabled>
+                            <i class="fas fa-fingerprint"></i> Register Identity
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Profile Panel -->
-            <div class="content-panel" id="profilePanel">
-                <div class="frame">
-                    <div class="profile-section">
-                        <div class="panel">
-                            <div class="panel-title">Create Your Persona</div>
-                            <p class="small-muted">Answering all questions is mandatory to create your profile.</p>
-                            
-                            <div style="max-height: 250px; overflow-y: auto; padding: 8px;">
-                                <label for="userGender">Gender</label>
-                                <select id="userGender">
-                                    <option value="">Select Gender</option>
-                                    <option value="male">Male</option>
-                                    <option value="female">Female</option>
-                                    <option value="other">Other</option>
-                                </select>
-                                
-                                <label for="userAge">Age</label>
-                                <input type="text" id="userAge" placeholder="Enter your age">
-                                
-                                <label for="userBodyType">Body Type</label>
-                                <select id="userBodyType">
-                                    <option value="">Select Body Type</option>
-                                    <option value="slim">Slim</option>
-                                    <option value="athletic">Athletic</option>
-                                    <option value="average">Average</option>
-                                    <option value="muscular">Muscular</option>
-                                    <option value="curvy">Curvy</option>
-                                </select>
-                                
-                                <label for="userPurpose">Purpose</label>
-                                <select id="userPurpose">
-                                    <option value="">Select Purpose</option>
-                                    <option value="virtual">Virtual Experience</option>
-                                    <option value="real">Real Connection</option>
-                                    <option value="both">Both</option>
-                                </select>
-                                
-                                <label for="userInterests">Interests</label>
-                                <textarea id="userInterests" placeholder="Describe your interests, hobbies, etc." rows="2"></textarea>
-                                
-                                <label for="userPersonality">Personality Type</label>
-                                <select id="userPersonality">
-                                    <option value="">Select Personality Type</option>
-                                    <option value="introvert">Introvert</option>
-                                    <option value="extrovert">Extrovert</option>
-                                    <option value="ambivert">Ambivert</option>
-                                </select>
-                            </div>
-                            
-                            <div class="controls">
-                                <button class="btn primary" id="saveProfile">Save Profile & Continue</button>
-                                <button class="btn ghost" onclick="switchPanel('account')">Back</button>
-                            </div>
+            <!-- Mode Selection Panel -->
+            <div class="content-panel" id="modePanel">
+                <div class="panel">
+                    <div class="panel-title">Access Gateway</div>
+                    
+                    <p style="font-size: 11px; color: var(--lightgrey); margin-bottom: 20px; text-align: center;">
+                        Identity verified as: <span id="displayUsername" style="color: var(--xyz-violet); font-weight: 700;"></span>
+                    </p>
+                    
+                    <!-- Offline Mode Option -->
+                    <div class="option-card" onclick="selectMode('offline')" id="offlineOption">
+                        <div class="option-title">
+                            <i class="fas fa-plug-circle-xmark"></i> OFFLINE MODE
                         </div>
+                        <div class="option-desc">
+                            Manual input for 12 players. No internet required. Perfect for private sessions.
+                        </div>
+                        <div class="price-tag">₹969</div>
+                        <div class="price-subtext">One-time payment • Lifetime access</div>
+                    </div>
+                    
+                    <!-- Online Mode Option -->
+                    <div class="option-card" onclick="selectMode('online')" id="onlineOption">
+                        <div class="option-title">
+                            <i class="fas fa-wifi"></i> GO ONLINE
+                        </div>
+                        <div class="option-desc">
+                            Find existing rooms or create new ones. City-based room creation. Each room costs ₹969.
+                        </div>
+                        <div class="price-subtext">₹969 per room • Create unlimited rooms</div>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button class="btn btn-ghost" onclick="goToPanel('authPanel')">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button class="btn btn-violet" id="proceedBtn" onclick="proceedToSelectedMode()" disabled>
+                            <i class="fas fa-arrow-right"></i> Proceed
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Game Panel -->
-            <div class="content-panel" id="gamePanel">
-                <div class="frame">
-                    <div class="game-shell">
-                        <div class="game-grid">
-                            <div class="panel">
-                                <div class="panel-title">Player Setup</div>
-
-                                <label for="playerName">Your Name (U-ID)</label>
-                                <input type="text" id="playerName" placeholder="Enter your unique name">
-
-                                <label>Gender</label>
-                                <div style="display:flex;gap:6px;margin-bottom:8px">
-                                    <button class="btn ghost genderBtn" data-gender="male">Male</button>
-                                    <button class="btn ghost genderBtn" data-gender="female">Female</button>
-                                    <button class="btn ghost genderBtn" data-gender="other">Other</button>
-                                </div>
-                                <input type="hidden" id="playerGender" value="male">
-
-                                <label>Your 3 DO Actions</label>
-                                <input type="text" id="do1" placeholder="Do action 1" />
-                                <input type="text" id="do2" placeholder="Do action 2" />
-                                <input type="text" id="do3" placeholder="Do action 3" />
-                                <div class="controls">
-                                    <button class="btn ghost" id="randomDoBtn">Random DOs</button>
-                                </div>
-
-                                <label>Your 3 DON'T Rules</label>
-                                <input type="text" id="dont1" placeholder="Don't rule 1" />
-                                <input type="text" id="dont2" placeholder="Don't rule 2" />
-                                <input type="text" id="dont3" placeholder="Don't rule 3" />
-                                <div class="controls">
-                                    <button class="btn ghost" id="randomDontBtn">Random DON'Ts</button>
-                                </div>
-
-                                <div class="controls">
-                                    <button class="btn primary" id="saveBtn">Save Player</button>
-                                    <button class="btn ghost" id="resetBtn">Reset Game</button>
-                                </div>
-
-                                <div style="margin-top:12px">
-                                    <label>Players (Max: 12)</label>
-                                    <div class="player-list" id="playerList"></div>
-                                </div>
-                            </div>
-
-                            <div class="panel">
-                                <div class="panel-title">Game Arena</div>
-
-                                <label for="participants">Number of Participants</label>
-                                <select id="participants">
-                                    <option value="2">2</option>
-                                    <option value="3">3</option>
-                                    <option value="4" selected>4</option>
-                                    <option value="6">6</option>
-                                    <option value="8">8</option>
-                                    <option value="12">12</option>
-                                </select>
-
-                                <label>Scene Duration (seconds)</label>
-                                <input type="number" id="sceneDuration" value="180" min="30" max="600">
-
-                                <div class="controls">
-                                    <button class="btn primary" id="generateBtn">Generate Scene</button>
-                                    <button class="btn ghost" id="openAssignBtn">Assign Act/Watch</button>
-                                    <button class="btn ghost" id="startBtn">Start Scene</button>
-                                    <button class="btn ghost" id="endBtn">End Scene</button>
-                                </div>
-
-                                <div class="scene-container">
-                                    <div class="scene-title">Current Scene</div>
-                                    <div class="scene-content" id="sceneContent"><p style="margin:0">No active scene. Generate a scene to begin.</p></div>
-
-                                    <div class="timer" id="timer">03:00</div>
-
-                                    <table class="points-table">
-                                        <thead>
-                                            <tr><th>Player</th><th>Gender</th><th>Points</th><th>Status</th></tr>
-                                        </thead>
-                                        <tbody id="pointsTableBody"></tbody>
-                                    </table>
-                                    <div class="small-muted">Note: ACT = <strong>10 pts</strong>, WATCH = <strong>1 pt</strong>. Assign choices before PLAY.</div>
-                                </div>
-                            </div>
-                        </div>
+            <!-- Offline Panel -->
+            <div class="content-panel" id="offlinePanel">
+                <div class="panel">
+                    <div class="panel-title">Offline Dashboard</div>
+                    
+                    <p style="font-size: 11px; color: var(--lightgrey); margin-bottom: 20px;">
+                        Manually input player information (Max: 12 players)
+                    </p>
+                    
+                    <div class="player-inputs" id="playerInputsContainer">
+                        <!-- Player inputs will be generated here -->
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="gameNotes"><i class="fas fa-sticky-note"></i> Game Notes</label>
+                        <textarea id="gameNotes" rows="4" placeholder="Enter game scenario, rules, or additional information..."></textarea>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button class="btn btn-ghost" onclick="goToPanel('modePanel')">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button class="btn btn-primary" onclick="saveOfflineData()">
+                            <i class="fas fa-save"></i> Save Data
+                        </button>
+                        <button class="btn btn-violet" onclick="startOfflineGame()">
+                            <i class="fas fa-play"></i> Start Game
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Payment Panel -->
-            <div class="content-panel" id="paymentPanel">
-                <div class="frame">
-                    <div class="payment-section">
-                        <div class="panel">
-                            <div class="panel-title">Secure Payment Gateway</div>
-                            
-                            <div class="payment-info">
-                                <div style="text-align:center; margin-bottom:10px">
-                                    <div style="font-size:11px;color:var(--lightgrey)">One-Time Membership Fee</div>
-                                    <div class="payment-amount">₹ 969</div>
-                                    <div style="font-size:11px;color:var(--lightgrey)">Lifetime Access</div>
-                                </div>
-                                
-                                <div class="payment-features">
-                                    <ul style="list-style-type:none; padding-left: 0;">
-                                        <li>Access to all game features</li>
-                                        <li>Join games with 11 other players</li>
-                                        <li>Create and customize player profiles</li>
-                                        <li>Secure, browser-based encryption</li>
-                                        <li>No data stored on servers</li>
-                                        <li>Lifetime membership - no recurring fees</li>
-                                    </ul>
-                                </div>
-                            </div>
-                            
-                            <label for="paymentMethod">Payment Method</label>
-                            <select id="paymentMethod">
-                                <option value="upi">UPI Payment</option>
-                                <option value="card">Credit/Debit Card</option>
-                                <option value="netbanking">Net Banking</option>
-                                <option value="wallet">Digital Wallet</option>
-                            </select>
-                            
-                            <div id="paymentDetails">
-                                <div style="margin-top:10px">
-                                    <label for="upiId">UPI ID</label>
-                                    <input type="text" id="upiId" placeholder="yourname@upi">
-                                </div>
-                            </div>
-                            
-                            <div class="controls">
-                                <button class="btn primary" id="processPayment">Process Payment</button>
-                                <button class="btn ghost" onclick="switchPanel('game')">Cancel</button>
-                            </div>
-                            
-                            <div class="small-muted" style="text-align:center">
-                                <i class="fas fa-lock"></i> This is a secure payment. Your financial details are encrypted.
-                            </div>
+            <!-- City Selection Panel -->
+            <div class="content-panel" id="cityPanel">
+                <div class="panel">
+                    <div class="panel-title">Select City for Room</div>
+                    
+                    <p style="font-size: 11px; color: var(--lightgrey); margin-bottom: 20px; text-align: center;">
+                        Choose city for room creation or search existing rooms
+                    </p>
+                    
+                    <div class="cities-grid" id="citiesContainer">
+                        <!-- Cities will be generated here -->
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button class="btn btn-ghost" onclick="goToPanel('modePanel')">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button class="btn btn-primary" id="cityProceedBtn" onclick="proceedToRoomSelection()" disabled>
+                            <i class="fas fa-search"></i> Find Rooms
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Room Selection Panel -->
+            <div class="content-panel" id="roomPanel">
+                <div class="panel">
+                    <div class="panel-title" id="roomPanelTitle">Rooms in City</div>
+                    
+                    <div id="roomList" class="room-list">
+                        <!-- Rooms will be generated here -->
+                    </div>
+                    
+                    <div class="option-card" onclick="createNewRoom()">
+                        <div class="option-title">
+                            <i class="fas fa-plus-circle"></i> CREATE NEW ROOM
                         </div>
+                        <div class="option-desc">
+                            Create a new room in selected city. Each room costs ₹969. Invite up to 11 other players.
+                        </div>
+                        <div class="price-tag" style="font-size: 24px; margin: 15px 0;">₹969</div>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button class="btn btn-ghost" onclick="goToPanel('cityPanel')">
+                            <i class="fas fa-arrow-left"></i> Change City
+                        </button>
+                        <button class="btn btn-violet" id="joinRoomBtn" onclick="joinSelectedRoom()" disabled>
+                            <i class="fas fa-door-open"></i> Join Selected Room
+                        </button>
                     </div>
                 </div>
             </div>
@@ -1321,656 +1007,80 @@
                 <div class="status-dot"></div>
                 <span>DOZON.XYZ: <span id="gameStatus">READY</span></span>
             </div>
-            <div id="liveTime">00:00:00</div>
-            <div>PLAYERS: <span id="playerCount">0</span> / 12</div>
+            <div>User: <span id="currentUserDisplay">GUEST</span></div>
+            <div>Balance: <span id="balanceDisplay">₹0</span></div>
         </div>
     </div>
 
-    <!-- Modals -->
-    <div class="modal" id="assignModal">
-        <div class="box">
-            <h3>Assign: Act or Watch</h3>
-            <p class="small-muted">Choose for each participant whether they will ACT (10 pts) or WATCH (1 pt). Defaults to WATCH.</p>
-            <div id="assignList" style="margin-top:10px;max-height:250px;overflow:auto"></div>
-            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">
-                <button class="btn ghost" id="assignCancel">Cancel</button>
-                <button class="btn primary" id="assignConfirm">Confirm & Play</button>
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <div class="modal-title" id="paymentTitle">Payment Required</div>
+            <div class="modal-message" id="paymentMessage">
+                Processing payment for your selection...
             </div>
-        </div>
-    </div>
-
-    <div class="modal" id="resultModal">
-        <div class="box">
-            <h3>Scene Complete</h3>
-            <div id="resultText"></div>
-            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">
-                <button class="btn primary" id="resultClose">Continue</button>
+            <div class="price-tag" id="paymentAmount">₹969</div>
+            <div class="btn-group">
+                <button class="btn btn-ghost" onclick="cancelPayment()">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+                <button class="btn btn-primary" onclick="processPayment()">
+                    <i class="fas fa-lock"></i> Confirm Payment
+                </button>
             </div>
         </div>
     </div>
 
-    <div class="modal" id="paymentSuccessModal">
-        <div class="box">
-            <h3>Payment Successful!</h3>
-            <div style="text-align:center; padding:15px 0">
-                <i class="fas fa-check-circle" style="font-size:36px; color:var(--dozon-green); margin-bottom:12px"></i>
-                <p>Your payment of ₹ 969 has been processed successfully.</p>
-                <p>You now have full access to the DOZON.XYZ Game Arena.</p>
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-title">
+                <i class="fas fa-check-circle" style="color: var(--dozon-green); font-size: 48px; margin-bottom: 15px;"></i><br>
+                Payment Successful!
             </div>
-            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">
-                <button class="btn primary" id="paymentSuccessClose">Start Playing</button>
+            <div class="modal-message" id="successMessage">
+                Your payment has been processed successfully.
             </div>
+            <button class="btn btn-primary btn-wide" onclick="closeSuccessModal()">
+                <i class="fas fa-play"></i> Continue
+            </button>
         </div>
     </div>
 
     <script>
-        /***** GAME STATE *****/
-        let players = [];
-        let currentScene = null;
-        let timerInterval = null;
-        let timeRemaining = 180;
-        let currentUser = null;
-        let userPaid = false;
-        let userProfile = null;
-        let totalPlayers = 0;
-        let totalScenes = 0;
-        let totalPaid = 0;
-
-        // Random DOs and DON'Ts
-        const randomDOs = [
-            "Share a short confident story about your proudest moment",
-            "Perform an expressive gesture to show leadership",
-            "Deliver a quick 30-second pitch about a dream product",
-            "Lead a group cheer for 20 seconds",
-            "Describe your most inspiring idea in 2 sentences",
-            "Act out a heroic entrance",
-            "Recite a short motivational line",
-            "Show a memorable facial expression for a scene"
-        ];
-
-        const randomDONTs = [
-            "Don't touch anyone without explicit permission",
-            "Don't use explicit sexual language",
-            "Don't remove any clothing",
-            "Don't make anyone feel uncomfortable",
-            "Don't pressure anyone into doing something",
-            "Don't break character during the scene",
-            "Don't share personal information that's too private",
-            "Don't make inappropriate physical contact"
-        ];
+        // Application State
+        const state = {
+            currentUser: null,
+            selectedMode: null,
+            selectedCity: null,
+            selectedRoom: null,
+            offlineEnabled: false,
+            balance: 0,
+            takenUsernames: ['admin', 'dozon', 'player1', 'pro_gamer', 'test', 'user123'],
+            cities: [
+                { code: 'DEL', name: 'Delhi', country: 'India' },
+                { code: 'MUM', name: 'Mumbai', country: 'India' },
+                { code: 'BLR', name: 'Bangalore', country: 'India' },
+                { code: 'HYD', name: 'Hyderabad', country: 'India' },
+                { code: 'NYC', name: 'New York', country: 'USA' },
+                { code: 'LON', name: 'London', country: 'UK' },
+                { code: 'TOK', name: 'Tokyo', country: 'Japan' },
+                { code: 'SYD', name: 'Sydney', country: 'Australia' }
+            ],
+            rooms: {},
+            playerData: {}
+        };
 
         // Initialize
-        document.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('DOMContentLoaded', function() {
             initCanvas();
-            updateTime();
-            updateStats();
-            initializeGame();
-            
-            // Set initial gender button
-            document.querySelector('.genderBtn[data-gender="male"]').classList.add('selected');
+            generatePlayerInputs();
+            renderCities();
+            loadFromStorage();
+            updateProgress(1);
         });
 
-        // Panel switching
-        function switchPanel(panelId) {
-            // Update active tab
-            document.querySelectorAll('.mode-tab').forEach(tab => {
-                tab.classList.remove('active');
-            });
-            
-            // Find and activate the clicked tab
-            document.querySelectorAll('.mode-tab').forEach(tab => {
-                if (tab.textContent.toLowerCase().includes(panelId.toLowerCase())) {
-                    tab.classList.add('active');
-                }
-            });
-            
-            // Update active panel
-            document.querySelectorAll('.content-panel').forEach(panel => {
-                panel.classList.remove('active');
-            });
-            
-            document.getElementById(panelId + 'Panel').classList.add('active');
-            
-            // Update progress steps
-            updateProgressSteps(panelId);
-        }
-
-        function updateProgressSteps(panelId) {
-            const steps = {
-                'welcome': 0,
-                'account': 1,
-                'profile': 2,
-                'game': 5,
-                'payment': 4
-            };
-            
-            const currentStep = steps[panelId] || 0;
-            
-            document.querySelectorAll('.step').forEach((step, index) => {
-                if (index <= currentStep) {
-                    step.classList.add('active');
-                } else {
-                    step.classList.remove('active');
-                }
-            });
-        }
-
-        // Initialize game elements
-        function initializeGame() {
-            // Account elements
-            document.getElementById('loginBtn').addEventListener('click', handleLogin);
-            document.getElementById('registerBtn').addEventListener('click', handleRegister);
-            document.getElementById('showRegisterBtn').addEventListener('click', () => {
-                document.getElementById('loginForm').style.display = 'none';
-                document.getElementById('registerForm').style.display = 'block';
-            });
-            document.getElementById('showLoginBtn').addEventListener('click', () => {
-                document.getElementById('registerForm').style.display = 'none';
-                document.getElementById('loginForm').style.display = 'block';
-            });
-            document.getElementById('acceptRules').addEventListener('click', () => {
-                alert('Rules accepted! Creating your profile...');
-                switchPanel('profile');
-            });
-
-            // Profile elements
-            document.getElementById('saveProfile').addEventListener('click', () => {
-                const gender = document.getElementById('userGender').value;
-                const age = document.getElementById('userAge').value;
-                const bodyType = document.getElementById('userBodyType').value;
-                const purpose = document.getElementById('userPurpose').value;
-                const interests = document.getElementById('userInterests').value;
-                const personality = document.getElementById('userPersonality').value;
-
-                if (!gender || !age || !bodyType || !purpose || !interests || !personality) {
-                    alert('Please fill all fields to create your profile');
-                    return;
-                }
-
-                userProfile = { gender, age, bodyType, purpose, interests, personality };
-                alert('Profile saved successfully!');
-                switchPanel('game');
-            });
-
-            // Game elements
-            // Gender buttons
-            document.querySelectorAll('.genderBtn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    document.querySelectorAll('.genderBtn').forEach(b => {
-                        b.classList.remove('selected');
-                        b.style.borderColor = '';
-                    });
-                    btn.classList.add('selected');
-                    btn.style.borderColor = 'var(--dozon-green)';
-                    document.getElementById('playerGender').value = btn.dataset.gender;
-                });
-            });
-
-            // Random buttons
-            document.getElementById('randomDoBtn').addEventListener('click', () => {
-                const sel = shuffle(randomDOs).slice(0, 3);
-                ['do1', 'do2', 'do3'].forEach((id, idx) => {
-                    document.getElementById(id).value = sel[idx] || '';
-                });
-            });
-
-            document.getElementById('randomDontBtn').addEventListener('click', () => {
-                const sel = shuffle(randomDONTs).slice(0, 3);
-                ['dont1', 'dont2', 'dont3'].forEach((id, idx) => {
-                    document.getElementById(id).value = sel[idx] || '';
-                });
-            });
-
-            // Save player
-            document.getElementById('saveBtn').addEventListener('click', savePlayer);
-
-            // Reset game
-            document.getElementById('resetBtn').addEventListener('click', resetGame);
-            document.getElementById('globalReset').addEventListener('click', showExitModal);
-
-            // Scene controls
-            document.getElementById('generateBtn').addEventListener('click', generateScene);
-            document.getElementById('openAssignBtn').addEventListener('click', openAssignForScene);
-            document.getElementById('startBtn').addEventListener('click', startScene);
-            document.getElementById('endBtn').addEventListener('click', endScene);
-
-            // Modal controls
-            document.getElementById('assignCancel').addEventListener('click', () => {
-                document.getElementById('assignModal').style.display = 'none';
-            });
-            document.getElementById('assignConfirm').addEventListener('click', assignConfirm);
-            document.getElementById('resultClose').addEventListener('click', () => {
-                document.getElementById('resultModal').style.display = 'none';
-            });
-
-            // Payment elements
-            document.getElementById('paymentMethod').addEventListener('change', updatePaymentDetails);
-            document.getElementById('processPayment').addEventListener('click', processPayment);
-            document.getElementById('paymentSuccessClose').addEventListener('click', () => {
-                document.getElementById('paymentSuccessModal').style.display = 'none';
-                userPaid = true;
-                totalPaid += 969;
-                updateStats();
-                switchPanel('game');
-            });
-
-            // Initialize player list
-            renderPlayerList();
-            updatePointsTable();
-        }
-
-        // Game functions
-        function savePlayer() {
-            const name = document.getElementById('playerName').value.trim();
-            const gender = document.getElementById('playerGender').value;
-            
-            if (!name) {
-                alert('Please enter your name');
-                return;
-            }
-            
-            const doActions = ['do1', 'do2', 'do3'].map(id => document.getElementById(id).value.trim()).filter(x => x);
-            const dontRules = ['dont1', 'dont2', 'dont3'].map(id => document.getElementById(id).value.trim()).filter(x => x);
-            
-            const existingIndex = players.findIndex(p => p.name.toLowerCase() === name.toLowerCase());
-            
-            if (existingIndex !== -1) {
-                players[existingIndex] = { 
-                    name, gender, doActions, dontRules, 
-                    points: players[existingIndex].points || 0, 
-                    performing: false 
-                };
-            } else {
-                if (players.length >= 12) {
-                    alert('Maximum 12 players allowed');
-                    return;
-                }
-                players.push({ name, gender, doActions, dontRules, points: 0, performing: false });
-                totalPlayers++;
-                updateStats();
-            }
-            
-            renderPlayerList();
-            updatePointsTable();
-            clearPlayerInputs();
-        }
-
-        function clearPlayerInputs() {
-            document.getElementById('playerName').value = '';
-            ['do1', 'do2', 'do3', 'dont1', 'dont2', 'dont3'].forEach(id => {
-                document.getElementById(id).value = '';
-            });
-        }
-
-        function renderPlayerList() {
-            const playerList = document.getElementById('playerList');
-            playerList.innerHTML = '';
-            
-            players.forEach(player => {
-                const div = document.createElement('div');
-                div.className = 'player-card';
-                div.innerHTML = `
-                    <div class="player-name">${escapeHtml(player.name)}</div>
-                    <div style="font-size:10px;color:var(--lightgrey)">${player.gender}</div>
-                    <div style="margin-top:6px;display:flex;justify-content:space-between;align-items:center">
-                        <div class="player-points">${player.points} pts</div>
-                        <button class="btn ghost" onclick="removePlayer('${escapeHtml(player.name)}')" style="padding:4px 8px;font-size:9px">Remove</button>
-                    </div>
-                `;
-                playerList.appendChild(div);
-            });
-            
-            // Fill empty slots
-            for (let i = players.length; i < 12; i++) {
-                const empty = document.createElement('div');
-                empty.className = 'player-card';
-                empty.style.opacity = '0.3';
-                empty.innerHTML = `
-                    <div class="player-name">Empty Slot</div>
-                    <div style="font-size:10px;color:var(--lightgrey)">Available</div>
-                    <div style="margin-top:6px;color:var(--lightgrey)">0 pts</div>
-                `;
-                playerList.appendChild(empty);
-            }
-            
-            document.getElementById('playerCount').textContent = players.length;
-        }
-
-        function removePlayer(name) {
-            players = players.filter(p => p.name !== name);
-            renderPlayerList();
-            updatePointsTable();
-            updateStats();
-        }
-
-        function generateScene() {
-            if (players.length < 2) {
-                alert('Need at least 2 players to generate a scene');
-                return;
-            }
-            
-            const numParticipants = parseInt(document.getElementById('participants').value);
-            const duration = parseInt(document.getElementById('sceneDuration').value) || 180;
-            
-            if (players.length < numParticipants) {
-                alert(`Not enough players for ${numParticipants} participants`);
-                return;
-            }
-            
-            const shuffled = shuffle(players).slice(0, numParticipants);
-            let html = `<p><strong>Participants:</strong> ${shuffled.map(p => escapeHtml(p.name)).join(', ')}</p>`;
-            
-            shuffled.forEach(player => {
-                const actionIndex = Math.floor(Math.random() * Math.max(1, player.doActions.length));
-                const action = player.doActions.length ? player.doActions[actionIndex] : 'Take a moment to introduce yourself confidently.';
-                html += `<div class="action-text blue-text"><strong>${escapeHtml(player.name)}</strong> will: ${escapeHtml(action)}</div>`;
-            });
-            
-            html += `<div style="margin-top:8px"><strong>Rules for scene:</strong></div>`;
-            shuffled.forEach(player => {
-                const ruleIndex = Math.floor(Math.random() * Math.max(1, player.dontRules.length));
-                const rule = player.dontRules.length ? player.dontRules[ruleIndex] : 'Respect boundaries and be kind.';
-                html += `<div class="action-text pink-text">${escapeHtml(rule)}</div>`;
-            });
-            
-            document.getElementById('sceneContent').innerHTML = html;
-            currentScene = { 
-                participants: shuffled.map(p => p.name), 
-                duration, 
-                assignments: {}, 
-                started: false 
-            };
-            timeRemaining = duration;
-            updateTimerDisplay();
-            totalScenes++;
-            updateStats();
-            
-            openAssignForScene();
-        }
-
-        function openAssignForScene() {
-            if (!currentScene) {
-                alert('No scene. Generate a scene first.');
-                return;
-            }
-            
-            const assignList = document.getElementById('assignList');
-            assignList.innerHTML = '';
-            
-            currentScene.participants.forEach(name => {
-                const row = document.createElement('div');
-                row.className = 'choice-row';
-                row.innerHTML = `
-                    <div style="display:flex;align-items:center;gap:8px">
-                        <div style="font-weight:800">${escapeHtml(name)}</div>
-                    </div>
-                    <div style="display:flex;gap:6px">
-                        <label><input type="radio" name="choice-${escapeHtml(name)}" value="act"> Act</label>
-                        <label><input type="radio" name="choice-${escapeHtml(name)}" value="watch" checked> Watch</label>
-                    </div>
-                `;
-                assignList.appendChild(row);
-            });
-            
-            document.getElementById('assignModal').style.display = 'flex';
-        }
-
-        function assignConfirm() {
-            const assignments = {};
-            currentScene.participants.forEach(name => {
-                const radio = document.querySelector(`input[name="choice-${name}"]:checked`);
-                assignments[name] = radio ? radio.value : 'watch';
-            });
-            
-            currentScene.assignments = assignments;
-            document.getElementById('assignModal').style.display = 'none';
-            
-            // Update performing flags
-            players.forEach(p => {
-                p.performing = currentScene.assignments[p.name] === 'act';
-            });
-            
-            startScene();
-        }
-
-        function startScene() {
-            if (!currentScene || !currentScene.assignments) {
-                alert('Please assign Act/Watch roles first.');
-                return;
-            }
-            
-            currentScene.started = true;
-            timeRemaining = currentScene.duration;
-            
-            if (timerInterval) clearInterval(timerInterval);
-            timerInterval = setInterval(() => {
-                timeRemaining--;
-                updateTimerDisplay();
-                if (timeRemaining <= 0) {
-                    clearInterval(timerInterval);
-                    endScene();
-                }
-            }, 1000);
-            
-            document.getElementById('gameStatus').textContent = 'PLAYING';
-            updateTimerDisplay();
-        }
-
-        function endScene() {
-            if (timerInterval) {
-                clearInterval(timerInterval);
-                timerInterval = null;
-            }
-            
-            if (!currentScene || !currentScene.started) return;
-            
-            const summary = [];
-            currentScene.participants.forEach(name => {
-                const player = players.find(p => p.name === name);
-                if (!player) return;
-                
-                const choice = currentScene.assignments[name] || 'watch';
-                const points = choice === 'act' ? 10 : 1;
-                player.points += points;
-                player.performing = false;
-                summary.push({ name, choice, points });
-            });
-            
-            renderPlayerList();
-            updatePointsTable();
-            
-            // Show results
-            let resultHtml = '<div style="font-weight:800">Points awarded:</div><ul style="margin-top:8px;padding-left:0">';
-            summary.forEach(s => {
-                resultHtml += `<li style="margin-bottom:4px;background:var(--mediumgrey);padding:4px;">
-                    <strong>${escapeHtml(s.name)}</strong> — ${s.choice.toUpperCase()} → <strong style="color:var(--dozon-green)">${s.points} pts</strong>
-                </li>`;
-            });
-            resultHtml += '</ul>';
-            
-            document.getElementById('resultText').innerHTML = resultHtml;
-            document.getElementById('resultModal').style.display = 'flex';
-            
-            currentScene = null;
-            timeRemaining = 180;
-            updateTimerDisplay();
-            document.getElementById('gameStatus').textContent = 'SCENE COMPLETE';
-        }
-
-        function updateTimerDisplay() {
-            const minutes = Math.floor(timeRemaining / 60);
-            const seconds = timeRemaining % 60;
-            document.getElementById('timer').textContent = 
-                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-            
-            if (timeRemaining <= 30) {
-                document.getElementById('timer').style.color = 'var(--danger-red)';
-            } else {
-                document.getElementById('timer').style.color = 'var(--xyz-violet)';
-            }
-        }
-
-        function updatePointsTable() {
-            const tbody = document.getElementById('pointsTableBody');
-            tbody.innerHTML = '';
-            
-            const sorted = [...players].sort((a, b) => b.points - a.points);
-            
-            sorted.forEach(player => {
-                const row = document.createElement('tr');
-                const genderDisplay = player.gender === 'male' ? 'M' : player.gender === 'female' ? 'F' : 'O';
-                row.innerHTML = `
-                    <td>${escapeHtml(player.name)}</td>
-                    <td>${genderDisplay}</td>
-                    <td class="player-points">${player.points}</td>
-                    <td>${player.performing ? 'ACT' : '—'}</td>
-                `;
-                tbody.appendChild(row);
-            });
-            
-            // Fill remaining rows
-            for (let i = sorted.length; i < 12; i++) {
-                const row = document.createElement('tr');
-                row.innerHTML = `
-                    <td style="opacity:0.5">-</td>
-                    <td style="opacity:0.5">-</td>
-                    <td style="opacity:0.5">0</td>
-                    <td style="opacity:0.5">-</td>
-                `;
-                tbody.appendChild(row);
-            }
-        }
-
-        function resetGame() {
-            if (!confirm('Reset game? All progress will be lost.')) return;
-            
-            players = [];
-            currentScene = null;
-            
-            if (timerInterval) {
-                clearInterval(timerInterval);
-                timerInterval = null;
-            }
-            
-            timeRemaining = 180;
-            updateTimerDisplay();
-            renderPlayerList();
-            updatePointsTable();
-            document.getElementById('sceneContent').innerHTML = '<p style="margin:0">No active scene. Generate a scene to begin.</p>';
-            document.getElementById('gameStatus').textContent = 'READY';
-        }
-
-        // Account functions
-        function handleLogin() {
-            const username = document.getElementById('loginUsername').value.trim();
-            const password = document.getElementById('loginPassword').value;
-            
-            if (!username || !password) {
-                alert('Please enter both username and password');
-                return;
-            }
-            
-            currentUser = username;
-            alert(`Welcome back, ${username}!`);
-            switchPanel('game');
-        }
-
-        function handleRegister() {
-            const username = document.getElementById('registerUsername').value.trim();
-            const password = document.getElementById('registerPassword').value;
-            const confirmPassword = document.getElementById('registerConfirmPassword').value;
-            
-            if (!username || !password) {
-                alert('Please enter both username and password');
-                return;
-            }
-            
-            if (password !== confirmPassword) {
-                alert('Passwords do not match');
-                return;
-            }
-            
-            if (password.length < 6) {
-                alert('Password must be at least 6 characters long');
-                return;
-            }
-            
-            currentUser = username;
-            alert(`Account created successfully! Welcome to DOZON.XYZ, ${username}!`);
-            
-            document.getElementById('registerForm').style.display = 'none';
-            document.getElementById('loginForm').style.display = 'block';
-            
-            switchPanel('game');
-        }
-
-        // Payment functions
-        function updatePaymentDetails() {
-            const method = document.getElementById('paymentMethod').value;
-            let html = '';
-            
-            if (method === 'upi') {
-                html = `
-                    <div style="margin-top:10px">
-                        <label for="upiId">UPI ID</label>
-                        <input type="text" id="upiId" placeholder="yourname@upi">
-                    </div>
-                `;
-            } else if (method === 'card') {
-                html = `
-                    <div style="margin-top:10px">
-                        <label for="cardNumber">Card Number</label>
-                        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456">
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
-                            <div>
-                                <label for="expiryDate">Expiry Date</label>
-                                <input type="text" id="expiryDate" placeholder="MM/YY">
-                            </div>
-                            <div>
-                                <label for="cvv">CVV</label>
-                                <input type="text" id="cvv" placeholder="123">
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }
-            
-            document.getElementById('paymentDetails').innerHTML = html;
-        }
-
-        function processPayment() {
-            // Simulate payment processing
-            setTimeout(() => {
-                document.getElementById('paymentSuccessModal').style.display = 'flex';
-            }, 1000);
-        }
-
-        function showExitModal() {
-            if (confirm('Are you sure you want to reset everything?')) {
-                resetGame();
-                currentUser = null;
-                userPaid = false;
-                userProfile = null;
-                totalPlayers = 0;
-                totalScenes = 0;
-                totalPaid = 0;
-                updateStats();
-                switchPanel('welcome');
-            }
-        }
-
-        // Utility functions
-        function shuffle(array) {
-            return [...array].sort(() => Math.random() - 0.5);
-        }
-
-        function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
-        }
-
-        // Background canvas
+        // Background Canvas
         const canvas = document.getElementById('canvas-bg');
         const ctx = canvas.getContext('2d');
         let particles = [];
@@ -2032,27 +1142,509 @@
             requestAnimationFrame(drawBackground);
         }
 
-        // Update time
-        function updateTime() {
-            setInterval(() => {
-                const now = new Date();
-                const timeStr = now.toLocaleTimeString([], { hour12: false });
-                document.getElementById('liveTime').textContent = timeStr;
-            }, 1000);
+        // Panel Navigation
+        function goToPanel(panelId) {
+            // Hide all panels
+            document.querySelectorAll('.content-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            
+            // Show target panel
+            document.getElementById(panelId).classList.add('active');
+            
+            // Update progress
+            const progressMap = {
+                'rulesPanel': 1,
+                'authPanel': 2,
+                'modePanel': 3,
+                'offlinePanel': 4,
+                'cityPanel': 4,
+                'roomPanel': 4
+            };
+            
+            updateProgress(progressMap[panelId] || 1);
         }
 
-        // Update stats
-        function updateStats() {
-            document.getElementById('livePlayers').textContent = totalPlayers;
-            document.getElementById('liveScenes').textContent = totalScenes;
-            document.getElementById('livePaid').textContent = totalPaid;
-            document.getElementById('playerCount').textContent = players.length;
+        function updateProgress(stepNumber) {
+            document.querySelectorAll('.step').forEach((step, index) => {
+                if (index < stepNumber) {
+                    step.classList.add('active');
+                } else {
+                    step.classList.remove('active');
+                }
+            });
         }
 
-        // Handle window resize
-        window.addEventListener('resize', () => {
-            initCanvas();
-        });
+        // Rules Acceptance
+        function acceptRules() {
+            goToPanel('authPanel');
+        }
+
+        // Username Availability Check
+        let usernameTimeout;
+        function checkUsernameAvailability() {
+            const usernameInput = document.getElementById('usernameInput');
+            const statusSpan = document.getElementById('usernameStatus');
+            const registerBtn = document.getElementById('registerBtn');
+            
+            const username = usernameInput.value.trim().toLowerCase();
+            
+            if (!username) {
+                statusSpan.textContent = 'Enter username';
+                statusSpan.className = 'status-msg';
+                registerBtn.disabled = true;
+                return;
+            }
+            
+            if (username.length < 3) {
+                statusSpan.innerHTML = '<i class="fas fa-times-circle"></i> Too short (min 3 chars)';
+                statusSpan.className = 'status-msg taken';
+                registerBtn.disabled = true;
+                return;
+            }
+            
+            // Show checking
+            statusSpan.innerHTML = '<i class="fas fa-sync fa-spin"></i> Checking availability...';
+            statusSpan.className = 'status-msg checking';
+            registerBtn.disabled = true;
+            
+            // Simulate network delay
+            clearTimeout(usernameTimeout);
+            usernameTimeout = setTimeout(() => {
+                const isTaken = state.takenUsernames.includes(username);
+                
+                if (isTaken) {
+                    statusSpan.innerHTML = '<i class="fas fa-times-circle"></i> Username already taken';
+                    statusSpan.className = 'status-msg taken';
+                    registerBtn.disabled = true;
+                } else {
+                    statusSpan.innerHTML = '<i class="fas fa-check-circle"></i> Available';
+                    statusSpan.className = 'status-msg available';
+                    registerBtn.disabled = false;
+                }
+            }, 800);
+        }
+
+        // User Registration
+        function registerUser() {
+            const username = document.getElementById('usernameInput').value.trim();
+            const password = document.getElementById('passwordInput').value;
+            const confirmPassword = document.getElementById('confirmPasswordInput').value;
+            
+            if (!username || !password) {
+                alert('Please enter both username and password');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters');
+                return;
+            }
+            
+            // Register user
+            state.currentUser = username;
+            state.takenUsernames.push(username.toLowerCase());
+            
+            // Update UI
+            document.getElementById('displayUsername').textContent = username;
+            document.getElementById('currentUserDisplay').textContent = username;
+            document.getElementById('sessionStatus').textContent = 'SECURE_ACTIVE';
+            
+            // Save to storage
+            saveToStorage();
+            
+            // Proceed to mode selection
+            goToPanel('modePanel');
+        }
+
+        // Mode Selection
+        function selectMode(mode) {
+            state.selectedMode = mode;
+            
+            // Update UI
+            document.getElementById('offlineOption').classList.remove('selected');
+            document.getElementById('onlineOption').classList.remove('selected');
+            document.getElementById(mode + 'Option').classList.add('selected');
+            
+            // Enable proceed button
+            document.getElementById('proceedBtn').disabled = false;
+        }
+
+        function proceedToSelectedMode() {
+            if (!state.selectedMode) {
+                alert('Please select a mode');
+                return;
+            }
+            
+            if (state.selectedMode === 'offline') {
+                // Show payment modal for offline mode
+                showPaymentModal('Offline Mode Activation', 'Activate offline mode for lifetime access', 969, 'offline');
+            } else {
+                // Go to city selection for online mode
+                goToPanel('cityPanel');
+            }
+        }
+
+        // City Selection
+        function renderCities() {
+            const container = document.getElementById('citiesContainer');
+            container.innerHTML = '';
+            
+            state.cities.forEach(city => {
+                const card = document.createElement('div');
+                card.className = 'city-card';
+                card.innerHTML = `
+                    <div class="city-code">${city.code}</div>
+                    <div class="city-name">${city.name}</div>
+                    <div class="city-country">${city.country}</div>
+                `;
+                card.addEventListener('click', () => selectCity(city));
+                container.appendChild(card);
+            });
+        }
+
+        function selectCity(city) {
+            state.selectedCity = city;
+            
+            // Update UI
+            document.querySelectorAll('.city-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+            
+            // Enable proceed button
+            document.getElementById('cityProceedBtn').disabled = false;
+        }
+
+        function proceedToRoomSelection() {
+            if (!state.selectedCity) {
+                alert('Please select a city');
+                return;
+            }
+            
+            // Update room panel title
+            document.getElementById('roomPanelTitle').textContent = `Rooms in ${state.selectedCity.name}`;
+            
+            // Load rooms for city
+            loadRoomsForCity();
+            
+            goToPanel('roomPanel');
+        }
+
+        // Room Management
+        function loadRoomsForCity() {
+            const roomList = document.getElementById('roomList');
+            const cityCode = state.selectedCity.code;
+            
+            // Initialize rooms for city if not exists
+            if (!state.rooms[cityCode]) {
+                state.rooms[cityCode] = [
+                    { id: `${cityCode}001`, name: `${state.selectedCity.name} Gaming`, players: 8, maxPlayers: 12, host: 'player1' },
+                    { id: `${cityCode}002`, name: `${state.selectedCity.name} Elite`, players: 5, maxPlayers: 12, host: 'gamer123' },
+                    { id: `${cityCode}003`, name: `${state.selectedCity.name} Casual`, players: 11, maxPlayers: 12, host: 'testuser' }
+                ];
+            }
+            
+            roomList.innerHTML = '';
+            state.selectedRoom = null;
+            document.getElementById('joinRoomBtn').disabled = true;
+            
+            if (state.rooms[cityCode].length === 0) {
+                roomList.innerHTML = '<div style="text-align: center; padding: 30px; color: var(--lightgrey); font-size: 12px;">No rooms available in this city. Create the first one!</div>';
+            } else {
+                state.rooms[cityCode].forEach(room => {
+                    const roomItem = document.createElement('div');
+                    roomItem.className = 'room-item';
+                    roomItem.innerHTML = `
+                        <div class="room-info">
+                            <div class="room-name">${room.name}</div>
+                            <div class="room-details">
+                                ID: ${room.id} | Host: ${room.host}
+                                <span class="room-players">
+                                    <i class="fas fa-users"></i> ${room.players}/${room.maxPlayers}
+                                </span>
+                            </div>
+                        </div>
+                        <div>
+                            <input type="radio" name="selectedRoom" value="${room.id}" 
+                                   onchange="selectRoom('${room.id}')">
+                        </div>
+                    `;
+                    roomList.appendChild(roomItem);
+                });
+            }
+        }
+
+        function selectRoom(roomId) {
+            state.selectedRoom = roomId;
+            document.getElementById('joinRoomBtn').disabled = false;
+        }
+
+        function createNewRoom() {
+            if (!state.selectedCity) {
+                alert('Please select a city first');
+                return;
+            }
+            
+            const cityCode = state.selectedCity.code;
+            const roomCount = state.rooms[cityCode] ? state.rooms[cityCode].length : 0;
+            const roomId = `${cityCode}${(roomCount + 100).toString().padStart(3, '0')}`;
+            const roomName = `${state.currentUser}'s Room`;
+            
+            // Show payment modal
+            showPaymentModal('Create New Room', `Create room "${roomName}" in ${state.selectedCity.name}`, 969, 'createRoom', { roomId, roomName });
+        }
+
+        function joinSelectedRoom() {
+            if (!state.selectedRoom) {
+                alert('Please select a room to join');
+                return;
+            }
+            
+            const cityCode = state.selectedCity.code;
+            const room = state.rooms[cityCode].find(r => r.id === state.selectedRoom);
+            
+            if (!room) return;
+            
+            if (room.players >= room.maxPlayers) {
+                alert('Room is full');
+                return;
+            }
+            
+            // Show payment modal
+            showPaymentModal('Join Room', `Join room "${room.name}"`, 969, 'joinRoom', { roomId: state.selectedRoom });
+        }
+
+        // Payment System
+        function showPaymentModal(title, message, amount, type, data = null) {
+            document.getElementById('paymentTitle').textContent = title;
+            document.getElementById('paymentMessage').textContent = message;
+            document.getElementById('paymentAmount').textContent = `₹${amount}`;
+            
+            // Store payment context
+            window.paymentContext = { type, amount, data };
+            
+            // Show modal
+            document.getElementById('paymentModal').style.display = 'flex';
+        }
+
+        function cancelPayment() {
+            document.getElementById('paymentModal').style.display = 'none';
+            window.paymentContext = null;
+        }
+
+        function processPayment() {
+            const context = window.paymentContext;
+            if (!context) return;
+            
+            // Simulate payment processing
+            setTimeout(() => {
+                // Update balance
+                state.balance += context.amount;
+                updateBalanceDisplay();
+                
+                // Handle different payment types
+                switch (context.type) {
+                    case 'offline':
+                        enableOfflineMode();
+                        break;
+                    case 'createRoom':
+                        createRoomAfterPayment(context.data);
+                        break;
+                    case 'joinRoom':
+                        joinRoomAfterPayment(context.data);
+                        break;
+                }
+                
+                // Show success message
+                showSuccessModal();
+                
+                // Hide payment modal
+                document.getElementById('paymentModal').style.display = 'none';
+                
+                // Save to storage
+                saveToStorage();
+            }, 1500);
+        }
+
+        function enableOfflineMode() {
+            state.offlineEnabled = true;
+            document.getElementById('gameStatus').textContent = 'OFFLINE_ACTIVE';
+            goToPanel('offlinePanel');
+        }
+
+        function createRoomAfterPayment(data) {
+            const cityCode = state.selectedCity.code;
+            const newRoom = {
+                id: data.roomId,
+                name: data.roomName,
+                players: 1,
+                maxPlayers: 12,
+                host: state.currentUser
+            };
+            
+            // Add room to state
+            if (!state.rooms[cityCode]) {
+                state.rooms[cityCode] = [];
+            }
+            state.rooms[cityCode].unshift(newRoom);
+            
+            // Select the new room
+            state.selectedRoom = data.roomId;
+            
+            // Refresh room list
+            loadRoomsForCity();
+            
+            // Update success message
+            document.getElementById('successMessage').textContent = `Room "${data.roomName}" created successfully!`;
+        }
+
+        function joinRoomAfterPayment(data) {
+            const cityCode = state.selectedCity.code;
+            const room = state.rooms[cityCode].find(r => r.id === data.roomId);
+            
+            if (room) {
+                room.players = Math.min(room.players + 1, room.maxPlayers);
+                
+                // Update success message
+                document.getElementById('successMessage').textContent = `Joined room "${room.name}" successfully!`;
+                
+                // Refresh room list
+                loadRoomsForCity();
+            }
+        }
+
+        function showSuccessModal() {
+            document.getElementById('successModal').style.display = 'flex';
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').style.display = 'none';
+            
+            // If offline mode, go to offline panel
+            if (window.paymentContext && window.paymentContext.type === 'offline') {
+                goToPanel('offlinePanel');
+            }
+            
+            window.paymentContext = null;
+        }
+
+        // Offline Mode
+        function generatePlayerInputs() {
+            const container = document.getElementById('playerInputsContainer');
+            container.innerHTML = '';
+            
+            for (let i = 1; i <= 12; i++) {
+                const playerDiv = document.createElement('div');
+                playerDiv.className = 'player-input';
+                playerDiv.innerHTML = `
+                    <span class="player-number">P${i}</span>
+                    <input type="text" id="player${i}" placeholder="Player ${i} Name" 
+                           data-index="${i}">
+                `;
+                container.appendChild(playerDiv);
+            }
+        }
+
+        function saveOfflineData() {
+            state.playerData = {};
+            
+            for (let i = 1; i <= 12; i++) {
+                const input = document.getElementById(`player${i}`);
+                if (input.value.trim()) {
+                    state.playerData[`player${i}`] = input.value.trim();
+                }
+            }
+            
+            const notes = document.getElementById('gameNotes').value;
+            if (notes) {
+                state.playerData.notes = notes;
+            }
+            
+            saveToStorage();
+            alert('Offline data saved successfully!');
+        }
+
+        function startOfflineGame() {
+            // Count active players
+            const activePlayers = Object.keys(state.playerData).filter(key => key.startsWith('player')).length;
+            
+            if (activePlayers < 2) {
+                alert('Need at least 2 players to start the game');
+                return;
+            }
+            
+            document.getElementById('gameStatus').textContent = 'GAME_ACTIVE';
+            alert(`Game starting with ${activePlayers} players!`);
+        }
+
+        // Storage
+        function saveToStorage() {
+            try {
+                localStorage.setItem('dozon_state', JSON.stringify({
+                    currentUser: state.currentUser,
+                    offlineEnabled: state.offlineEnabled,
+                    balance: state.balance,
+                    playerData: state.playerData,
+                    rooms: state.rooms
+                }));
+            } catch(e) {
+                console.warn('Could not save to localStorage:', e);
+            }
+        }
+
+        function loadFromStorage() {
+            try {
+                const saved = localStorage.getItem('dozon_state');
+                if (saved) {
+                    const data = JSON.parse(saved);
+                    state.currentUser = data.currentUser || null;
+                    state.offlineEnabled = data.offlineEnabled || false;
+                    state.balance = data.balance || 0;
+                    state.playerData = data.playerData || {};
+                    state.rooms = data.rooms || {};
+                    
+                    // Update UI if user exists
+                    if (state.currentUser) {
+                        document.getElementById('displayUsername').textContent = state.currentUser;
+                        document.getElementById('currentUserDisplay').textContent = state.currentUser;
+                        document.getElementById('sessionStatus').textContent = 'SECURE_ACTIVE';
+                        updateBalanceDisplay();
+                        
+                        // Load saved player data
+                        for (let i = 1; i <= 12; i++) {
+                            const input = document.getElementById(`player${i}`);
+                            if (input && state.playerData[`player${i}`]) {
+                                input.value = state.playerData[`player${i}`];
+                            }
+                        }
+                        
+                        if (state.playerData.notes) {
+                            document.getElementById('gameNotes').value = state.playerData.notes;
+                        }
+                        
+                        // If offline enabled, go to offline panel
+                        if (state.offlineEnabled) {
+                            goToPanel('offlinePanel');
+                        }
+                    }
+                }
+            } catch(e) {
+                console.warn('Could not load from localStorage:', e);
+            }
+        }
+
+        function updateBalanceDisplay() {
+            document.getElementById('balanceDisplay').textContent = `₹${state.balance}`;
+        }
+
+        // Window resize handler
+        window.addEventListener('resize', initCanvas);
     </script>
 </body>
 </html>
